@@ -47,7 +47,7 @@ getTelemetryInfo = do
     projectId <- getProjectId
     iswin <- isWindows `catch` \(_ :: IOException) -> pure False
     let opsys
-         | System.os == "linux" && iswin = "linux (WSL)"
+         | System.os == "linux" && iswin = "linux-wsl"
          | otherwise = System.os
     pure TelemetryInfo { ihpVersion = Version.ihpVersion, os = cs opsys, arch = cs System.arch, projectId }
 
